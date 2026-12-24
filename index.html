@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Muhammad Abdullah — final-year Computer Science student in Pakistan with hands-on project experience in machine learning, LLM agents, RAG and n8n automation, looking for a remote junior role." />
+<link rel="icon" href="data:," />
+<title>Muhammad Abdullah — Junior AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f6; --bg-top:#dde7f8; --surface:#ffffff; --surface2:#e9eef6; --ink:#0d1626; --muted:#4e5f78;
+    --line:#d3dcea; --accent:#1d4fd7; --accent-ink:#ffffff; --accent-soft:#e3ebfd;
+    --signal:#5f8f00; --signal-bg:#eef6d8; --lime:#b7e34a; --lime-ink:#14230a;
+    --warn:#9a6200; --warn-bg:#fdf0d3; --chip:#edf1f8; --code-bg:#0d1626; --code-ink:#cfe0ff;
+    --shadow:0 24px 54px rgba(13,22,38,.10), 0 2px 8px rgba(13,22,38,.05);
+    --shadow-sm:0 10px 28px rgba(13,22,38,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a101d; --bg-top:#12203c; --surface:#111a2c; --surface2:#16223a; --ink:#eef2fa; --muted:#9fb0c9;
+      --line:#26354f; --accent:#6f9bff; --accent-ink:#0a101d; --accent-soft:#1a2c52;
+      --signal:#b7e34a; --signal-bg:#22300f; --lime:#b7e34a; --lime-ink:#14230a;
+      --warn:#f2c14e; --warn-bg:#33270a; --chip:#1a2947; --code-bg:#070c16; --code-ink:#bcd2ff;
+      --shadow:0 24px 54px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.3);
+      --shadow-sm:0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
+  ::selection{background:var(--lime);color:var(--lime-ink)}
+  body{
+    margin:0; color:var(--ink);
+    background:
+      linear-gradient(180deg, var(--bg-top) 0, var(--bg) 560px) no-repeat,
+      var(--bg);
+    font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  a{color:var(--accent)}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line);
+    background:color-mix(in srgb, var(--surface) 88%, transparent);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .topbar .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+  .topbar .who{font-weight:800;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:10px}
+  .topbar .who::before{content:"";width:11px;height:11px;border-radius:3px;background:linear-gradient(135deg,var(--accent) 50%,var(--lime) 50%);flex:none}
+  .topbar nav{display:flex;flex-wrap:wrap;gap:2px 2px}
+  .topbar nav a{color:var(--muted);text-decoration:none;font-size:.93rem;font-weight:600;padding:10px 12px;border-radius:999px;transition:color .15s,background .15s}
+  .topbar nav a:hover{color:var(--ink);background:var(--surface2)}
+  @media (max-width:640px){
+    .topbar nav a{padding:9px 8px;font-size:.9rem}
+    .avail{font-size:.84rem;padding:8px 14px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.22fr .78fr;gap:52px;align-items:start;padding:72px 0 30px}
+  @media (max-width:900px){ .hero{grid-template-columns:1fr;gap:36px;padding-top:48px} }
+  .avail{display:inline-flex;align-items:center;gap:9px;background:var(--surface);color:var(--ink);
+    border:1px solid color-mix(in srgb, var(--signal) 45%, var(--line));border-radius:999px;padding:8px 16px;font-size:.88rem;font-weight:700;box-shadow:var(--shadow-sm)}
+  .avail .dot{width:9px;height:9px;border-radius:50%;background:var(--signal);flex:none;animation:pulse 2.4s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--signal) 45%, transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  h1{font-size:clamp(2.7rem,6.5vw,4.5rem);line-height:1.0;letter-spacing:-.032em;margin:26px 0 10px;font-weight:900}
+  .role{display:flex;align-items:center;gap:14px;font-size:clamp(1.12rem,2.8vw,1.42rem);font-weight:700;color:var(--accent);margin:0 0 22px;letter-spacing:-.01em;line-height:1.35}
+  .role::before{content:"";width:38px;height:4px;border-radius:2px;background:var(--lime);flex:none}
+  .lede{max-width:42rem;font-size:1.1rem;color:var(--muted);margin:0 0 14px}
+  .lede strong{color:var(--ink)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;
+    padding:13px 24px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);background:var(--surface);
+    min-height:50px;transition:transform .15s,border-color .15s,box-shadow .15s}
+  .btn.primary{background:var(--lime);border-color:var(--lime);color:var(--lime-ink);box-shadow:var(--shadow-sm)}
+  .btn:hover{transform:translateY(-1px);border-color:var(--signal)}
+
+  /* profile summary panel */
+  .profile{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--lime);border-radius:22px;
+    padding:10px 26px 14px;box-shadow:var(--shadow)}
+  .profile h2{font-size:1.02rem;letter-spacing:-.01em;margin:18px 0 4px;display:flex;align-items:center;gap:10px}
+  .profile h2::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--lime),var(--line))}
+  .profile dl{margin:0}
+  .profile .row{display:grid;grid-template-columns:104px 1fr;gap:6px 18px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .profile .row:last-child{border-bottom:none}
+  .profile dt{color:var(--muted);font-size:.86rem;font-weight:700;padding-top:2px}
+  .profile dd{margin:0;font-weight:600;font-size:.97rem;line-height:1.5}
+  .profile dd a{text-decoration:none;word-break:break-all}
+  .profile dd a:hover{text-decoration:underline}
+  @media (max-width:480px){ .profile .row{grid-template-columns:1fr;gap:2px} }
+
+  /* ---------- sections ---------- */
+  section{padding:62px 0 6px;scroll-margin-top:86px}
+  .sec-head{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+  .sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--signal);background:var(--signal-bg);
+    font-weight:600;font-size:.88rem;padding:5px 12px;border-radius:999px;flex:none}
+  .sec-head::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--lime),var(--line) 55%)}
+  h2{font-size:clamp(1.75rem,4.5vw,2.4rem);letter-spacing:-.026em;margin:0;font-weight:900;line-height:1.15}
+  .sec-sub{color:var(--muted);max-width:47rem;margin:10px 0 30px;font-size:1.03rem}
+
+  /* ---------- projects ---------- */
+  .project{background:var(--surface);border:1px solid var(--line);border-radius:26px;
+    padding:38px;margin-bottom:28px;box-shadow:var(--shadow)}
+  .proj-top{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-start;justify-content:space-between;
+    padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .proj-index{font-family:"IBM Plex Mono",monospace;font-size:.83rem;font-weight:600;color:var(--accent);letter-spacing:.02em}
+  .project h3{font-size:clamp(1.35rem,3vw,1.65rem);letter-spacing:-.022em;margin:6px 0 0;line-height:1.25;max-width:34rem}
+  .stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .stack span{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:500;color:var(--muted);
+    background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+  .status{flex:none;display:inline-flex;align-items:center;gap:8px;font-size:.79rem;font-weight:800;
+    letter-spacing:.045em;text-transform:uppercase;padding:8px 15px;border-radius:999px;
+    background:var(--signal-bg);color:var(--ink);border:1px solid var(--line)}
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal);flex:none}
+  .status.building{background:var(--warn-bg)}
+  .status.building::before{background:var(--warn)}
+  .proj-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:38px;margin-top:26px}
+  @media (max-width:820px){ .proj-grid{grid-template-columns:1fr;gap:26px} .project{padding:26px 22px} }
+  .project p{margin:0 0 15px}
+  .project ul{margin:0 0 16px;padding:0;list-style:none}
+  .project li{position:relative;padding-left:27px;margin-bottom:11px}
+  .project li::before{content:"";position:absolute;left:3px;top:.58em;width:8px;height:8px;
+    border-radius:2px;background:var(--signal);transform:rotate(45deg)}
+  .decision{background:var(--surface2);border-radius:16px;padding:18px 20px;margin-top:20px}
+  .decision b{color:var(--signal)}
+  .diagram{background:var(--code-bg);border:1px solid var(--line);border-radius:18px;padding:22px 20px;color:var(--code-ink);
+    font-family:"IBM Plex Mono",monospace;font-size:.83rem;line-height:1.6;overflow-x:auto;white-space:pre;box-shadow:var(--shadow-sm)}
+  .diagram .dim{opacity:.55}
+  .diagram .hl{color:#b7e34a;font-weight:600}
+  .figcap{font-size:.87rem;color:var(--muted);margin-top:11px;line-height:1.55}
+  @media (max-width:480px){ .diagram{font-size:.76rem;padding:18px 15px} }
+
+  /* ---------- principles / skills ---------- */
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:820px){ .principles{grid-template-columns:1fr} }
+  .principle{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow-sm);transition:border-color .15s}
+  .principle:hover{border-color:var(--signal);box-shadow:inset 0 3px 0 var(--lime),var(--shadow-sm)}
+  .principle .n{font-family:"IBM Plex Mono",monospace;color:var(--signal);background:var(--signal-bg);
+    font-weight:600;font-size:.84rem;padding:5px 12px;border-radius:999px;display:inline-block}
+  .principle h3{margin:16px 0 9px;font-size:1.16rem;letter-spacing:-.015em;line-height:1.35}
+  .principle p{margin:0;color:var(--muted);font-size:.98rem}
+
+  .skills{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:start}
+  @media (max-width:820px){ .skills{grid-template-columns:1fr} }
+  .skillbox{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow-sm)}
+  .skillbox h3{margin:0 0 5px;font-size:1.2rem;letter-spacing:-.015em}
+  .skillbox .note{color:var(--muted);font-size:.93rem;margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .skillgroup{margin-bottom:22px}
+  .skillgroup:last-child{margin-bottom:0}
+  .skillgroup h4{margin:0 0 11px;font-size:.82rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);font-weight:800}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.89rem;font-weight:600;transition:border-color .15s}
+  .chip:hover{border-color:var(--signal)}
+
+  /* ---------- timeline ---------- */
+  .timeline{border-top:1px solid var(--line);margin-top:6px}
+  .trow{display:grid;grid-template-columns:200px 1fr;gap:10px 34px;padding:28px 0;border-bottom:1px solid var(--line)}
+  @media (max-width:640px){ .trow{grid-template-columns:1fr;gap:12px} }
+  .trow .when{font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;color:var(--signal);
+    background:var(--signal-bg);border-radius:999px;padding:6px 14px;width:fit-content;height:fit-content}
+  .trow h3{margin:2px 0 7px;font-size:1.18rem;letter-spacing:-.015em}
+  .trow p{margin:0;color:var(--muted);max-width:47rem}
+
+  /* ---------- looking for + contact ---------- */
+  .looking{border-radius:28px;border-top:4px solid #b7e34a;padding:46px;margin-bottom:10px;color:#e8eefb;box-shadow:var(--shadow);
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 44px),
+      linear-gradient(135deg, #16305f 0, #0d1626 58%)}
+  @media (max-width:640px){ .looking{padding:30px 24px} }
+  .looking h2{color:#fff}
+  .looking h2::after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:#b7e34a;margin-top:16px}
+  .looking p{color:#bccbe6;max-width:46rem;margin:16px 0 0;font-size:1.05rem}
+  .looking ul{color:#e2eaf9;padding:0;margin:24px 0 0;list-style:none}
+  .looking li{position:relative;padding-left:34px;margin-bottom:12px;font-weight:600}
+  .looking li::before{content:"✓";position:absolute;left:0;top:-1px;width:23px;height:23px;border-radius:50%;
+    background:rgba(183,227,74,.16);color:#b7e34a;font-weight:800;font-size:.85rem;
+    display:flex;align-items:center;justify-content:center}
+  .looking .btn{border-color:#5d76a8;color:#fff;background:transparent;margin-top:30px}
+  .looking .btn:hover{border-color:#b7e34a}
+  .looking .btn.primary{background:#b7e34a;border-color:#b7e34a;color:#14230a}
+  .looking .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .looking .cta-row .btn{margin-top:30px}
+
+  footer{padding:44px 0 60px;color:var(--muted);font-size:.94rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:26px}
+  footer a{font-weight:600;text-decoration:none;padding:8px 2px;display:inline-block}
+  footer a:hover{text-decoration:underline}
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:var(--ink);color:var(--bg);font-weight:700;font-size:.93rem;
+    padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="who">Muhammad Abdullah</span>
+    <nav aria-label="Page sections">
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#skills">Skills</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div>
+      <span class="avail"><span class="dot" aria-hidden="true"></span> Open to remote junior AI / automation roles</span>
+      <h1>Muhammad Abdullah</h1>
+      <p class="role">Junior AI/ML Engineer — applied ML, LLM agents &amp; automation</p>
+      <p class="lede">Final-year Computer Science student (2023–2027) in Sargodha, Pakistan, with hands-on
+        project experience building AI systems carefully: ML pipelines built end-to-end from raw, messy data,
+        agents that return structured output, and automation where <strong>a human approves before anything
+        is sent</strong>.</p>
+      <p class="lede">I am early in my career and still learning — every project below is labelled with its
+        real status, and nothing here is presented as more than it is. What I bring is practical experience
+        with ML/DL, embeddings, vector databases and RAG from real project work, and the habit of checking
+        what I build instead of just trusting it. I am looking to grow under experienced engineers.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#work">See the work</a>
+        <a class="btn" href="data:application/octet-stream;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoTXVoYW1tYWQgQWJkdWxsYWgpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjEyMjQxNTQ5MTQrMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjEyMjQxNTQ5MTQrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKE11aGFtbWFkIEFiZHVsbGFoIFwyMDQgQ1YpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKNyAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDQgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDM5NjEKPj4Kc3RyZWFtCkdiISNePkJlZGwmcTgwMVckZWRULEBqQyQxRz1ZQEcwIigzMSN1amVyJCVwQEg3W1BhPnRrJWZxYzEqLkdSWHU5LFdlMVIjT0MqMVxwWDBOUSFBQSFrTl5yNDhUWy5pWlYtV2lPIVpaJylnNmlcLDhzODRyOlMmXVQ1OFc5VlY+czFXU01SXFthU3NONGwhSzpWVU9wb207dU48XTFLSGNrVzBjXW8vQE42aCtVX0VhViM4M2pMSUMoVmhbTE0vZitHLGwlZGNYTC4pZ1BNbWtQPVA6JD1qTSpLcztockxvWmNLJWRhWWFbYjVYMmpBNT5fZk4sWVU2ajlwOTp0ZDxwRE5fbVBPND1Kam4sUExFYCQ2VjtDXy4pWixOVzEpOygxSGQ/SiswMWQ/OjZGbjRAMWBCWHVEX0MkM1VEKW8tXFFcaj88Ok1eL2gkUnJ0IjgxZk0lQ24oKCstMVYjZGQkKV5tRjdcPVZyUWAjMlYlI1NoLlpCYF1jRy45UV9kT1c7UHNKXzA3PV9rSlYnM1xIO0YiQzxuZVQrYyI0VTtWTDgtPmRSSHJIVUpxSGRtV0BmbkV0cDxUTWYvSXVSSDhsa3BTWFcyclNPKDxEaUxocll1Sjk8QlNHRDk0YzIpZSc2Pm9XO08lTyNpUSEqaSpuKmBYJWwwYSo2NT0zWEtgJkxOR05AcXBtLGdjZFQnYW80JXQvXDQyZDklaCIoZXNMNi8hcUFdZzZqRERka2xKT3JFLzptRj5EXjoqTFN1Pl8nLkJyYUFgT1ddSkpZLCRTTC0oYTQ1QTlgRmJSajVrNTozK0NvQ2g8bzFERCxvP1VHalJ1TGBQYT5sK002c1YtLygkMD0wKDM2KldJTkBERTtCLlYnM0ZRaDloXydQZCk9XGYidDVJSHFcc3I5U3NmcjFfLT07IiRwJ3JLUSVzYU45PkcuZkxsVlBnRDglNDU6a19fWVFoZkE+TEY6bko+SGQ2J2lVOXE1PUxadHBtUiNnJG1mQ2VxUzw1Pj4iUzM/X1IpJjswTV5tUC1ZNmZaMmY8QnBvLjY1KjciMTZAN2hNbCZISSZIM1ZMMCg3L1MoKmBnRjg4QUxiTTdlK3FBRCFXbzUmRTtFLk08WTowJGEzISxTUyNXSVtnJFElIWMjWF0jZz1uSU4oIic+OVZXTGpMJ1U6XTlJPWl1Z21PaV9tXVpVUytNNm42OVU3QnBCQThbLyheXUpnUV1gUmotbV4wak9TTiYjNHNoRnAoMThpbV8uX3FXMENsLUJeZllfPF89cSJBbT48KDNPT0VfJDNYJHJpYXBFWEtlTSdnO25jNVhCLyg2UGpgdSFPY2FxbV5qQiMxR0ZwY0JqVCFFJm49PDpFZmN1ZmpkS2R0KydBNTdBP1pIIlFTSlkkUjQjOCxhcS5OZ0opO3RhbU0hTTo7MjYsJTdZQ1xORSdhITslbGJJTFpbdCo0cXJ0OUpbSSUjLmg0XEdpXS8uKnBuIWBZLSNqbEZFcyEwZHQ4OklwIW1nLF9IUEFYWiFVbUw0IUo5Q0svNUtpK10jMCgsWkp0JWVeMyJENDdeczlSUzElPl0kTEZCMGY8PXU6TUInM0MhQzZzaiFvVjIxKFlBWm81a2lwYl9UKzdoLDBsXjhoI0deRjQndERhQj01WSJYTCcpMEZbK2IuQDlJVT9JNUBPJC09JEVfaFBcZGhTYzA4VTwibTVgRGcsMz5JSCNiJkdNVHVITidEO2kzYkRVVSRjQlY6S1FHJjFSbDFaZDdnJStqIyNFTGxNWDRrWHRib0YjIWNpVVtuQkVANldgZUdWJmgrPTJrIklqTnQkL28yQS0nNShSRTtcLicmLjk4aiVpSnExTjxMNU1KODVvUDdJRHNKaFM5I1tuPklHaEQrOjxIJ25GNGZedDp1cihJRWFvMCMkS0VEQC1YZz5rQ1h1WDxea2cyQEVaZjpkYm9Vcj1OTjNSUUU4KE0tLlNQKVpSRU9UMVo6KlgnMCFaXUloU28zOVtqUDtiSkVwNjZJPU1FXSFtSWhtI1lhRDh0NDZfbTdFXTw9MUs7SzxbTUUtanEqKDF0WHNDJSYvPk5TMVFYIydacXQ3XjR1anMicGdsKktVaWRGTGdVZ3E4Qm9hJVNKTjBhO15UaUI0cCNBV1dAaWlHblYtTCItJklaPiInQGdXcV9ESjU+PCY9KiZgbEcyWEEtJ0lPJnJSIydEUG9LblRaMVAuWyZGRiVsQihSRitJPCM9dHBQSFQoaT1bQ24uR2ctaUtkZi4tLigjJVF1YVtRLzAyPF9COWFtVF1AST1gMCNNVzQzO3E5XS5BTDlXWENcczlIaE9zO2liKW8jSlRtTGBCRyFZSjNCZDhSIiZYOURoZC4/Om9ER2gzRCg3Nj1QSW91TFNVMUdtWF5sViNGLm1uJ1A8alVhWipAS1g5OSZhWC5AWTUrM0RrNE8+RCxzTDNMJyFnIUpDRiRvS18+YjJXbEIhJU5NTW5ITTReJjVjUC43RD0nI2ZKb2cjJT1xKnA8UCU9MCJaIyp1MF5RZV9FNyY9OGEmSi9aQVFKImI1XyljLlEpMFYiTT83M1pqb0xpZi1DNkloUEtkKS9dL2phSjxPY3FSbFQ4TUUyaF5MKm04Zz9uTWleLT4mXTZwWDkzWjBKSyFVZS01czltQTo+R0U4aWNOQUNHPEx0Ty0+QGNsUzAkTkBPaC8rQ04xVWNfSzk8YHIwXDYvSU9hOEFxV0RYIUI+OylgcWNaT0VXLVtxQlVETVJCODxiOyhoKCNyKDdFdDRwXiVebWgqJktsWSIiMldXIkR1SjMnWig1QWg3LmFFQ0FbTmZTRitoVVxCLEVbQmFIbDA9ZGg4QS0hREsibyM3TUcmbm9rY0pvJG5AMGhoJlUtLk4qMyxAJ1ZIRV1TV21PPmk/KTdgWHFpYjVrcClkXV9XZGZJM2ZscVUualFdYUcyX2kkOzo2cisoZzJzLyhYalBBMVByWjwvZ2BRIiJOMzM2am9xbi5xRHMxOmhjPHFEVmVzWlUuRDZkKS49IkpjI2lVXTo6cGcxcj8vb1IvRWclNV9vLz0sZlJDMzEnJE4nJkIsRyheXks3ST5PYUk4RltkblhSWU0qZT8mLzQrL15ZUnRoZkp1Yk1XTk9hLUJwZy5pL0lqWSEwSTJJPENEXF5FLGA2RidxWyUnVTYnPzxYUjpaWzFvOUdFKjhBR0NiZWhMY0BUbWpdMGZaP0pbcy8+cy9pVEY+Uy9qKUoxVkdAQjRsbT5aW0whJiMnb0NeQ21SYiFQWkksJDEiWXEqNmM4SzBYXVhDTlUsMU1CIlI4RlVqSTVYTlYoOUVicU5yUCJjTlJnMUQjLnRPXG8uTE5NRjwySk1GKVxXN1tKXHUkPDMjTTNibkU6ZVMnX2k+dXBvZCImbnJJJCpqbWo3bUlwLk1ISlJqXWkxbiJoLlxrJkJjJltUODgvSFkocythazJXXV9Rc2Q9PFQ3ZWJCZC5vXCdzaTRaQzQkUlI/dCVkUTU+KUcrXl1LbyZUMHNDSD9cITlmRGRoQVw6OUVpJVFhXCE+SlFARzEhPnVobl9RKiY0OUYrIUZgNT1PP0RHNGVqXT4yb0JhL3I3RjwsOD1pQzI/WGY7L3NbRHBbMyJATSszV2MzNy44QVx1RjlnbEVOPzJbRD4iMT4/YGMmZjZZImE8NGhhVGNYRWNeZU8vUlxHLjJ0SGFOSEkhSFsyU00yS3FSMGJOLF1VSy9eLWpIN1dCMStZW1dbSkBDRWV1PCRaJm4pNzYhI289TSZBXl46Mi9jZk9cVjMnRypodFhmSkQpbkBAISZlVGFTVCJiQkNQQkVfOzAnTGRpV051SElqK20kdWA7Lz1iWkd0LnN0W1RxZzBpQF0lX0BzK3JHQEMqRzViSmQiRjI1QTQybTxOOFhIcWxTI0YqRVFnUjBHXig4J0I5ci05Lm9mZlIoYHBOUzxNZClvRS9kSDY7aCZOR04pREBZUyQjQ2VKQShXMUZOR1M9SkZxRFRxZ0R1RlJLa20kWTZLaiczTEd1dEY7YnE6W0shNmlfV0A7VylpT1JqRjJwTT9uYDFUQlVHTVpaQCk6TSFaYTJKajg+YFcsMTddY3E7JV02bGhvX1U4QWQ2ZCRbS2hHcCRRcUNhKWpNUT5hOixTJCJEVy9qY1pXWU1MWVxyVGtkJUMwInQ7Yi4zUiwsUWgsPFpSJW5JJSQnP100PjhNYydyUS1DbUtQWlNrMTJbNCZMQi49dCE9TTYtQW8iODc6ckdWak1FOkxLclJnX088KjIrXmddOjghYEZCRVxAXlU0XVxZUDUkRG9RKVIrK0BqWFQxRS0oSVNKKFYhX3EpRGVTNk4mN1VURTNtSVgzR3RcLm5QMWgkXStIRz9ON1lkcilrYWpMITY/MGFNc1JHPyYuQVtMSHEnTzw/KDYrcGk+Ui4kQVgwJDs3al5bajdFS3BoN3NDQzljIWE6IV0zNEZkPEVMVShXUyxfM0w/bmpSNnUtPSwmcnIwYD5LQClCSTNPRmRuQHJSLyx0ZzBPUHVYNStKVXBqa0dOSXBVdT0oRmZFJDtWcFh0KGhXSUIuVmUhQWgoKz9HOE9FalBiQjVRQExCPS4mZG5BZDxCJEBNQkA9UGcyUlhtOzhnWDdDckA8Pk5pNGNTazlvVVRSLDZtQiw7PCs0X1doQSE9THRYK1MlTEo0JFpOKWpSclFfZFVRYl9NdHRQSUN0JkZtNT8oPT4pPnUiblsqJUw9dGFcYEZ1bF90PGJwVWU5STE6JWQ1cCpwZjdaO2g/RDhZc2BoJkZWZk9wKWg/WUo3KkgsSEwhXnEyRDE6IythT1MjMlJlO2A7dTJRZVFvWEA5KVJCJy9mXGhcbSNLV2lVcmhDK3BbMHJsOk9MYFJCOnIiPk1rJDdrIUteWVRncWhzMjVGP15aMzg1aktjS1ciOmtQMio/NV0pY29gRCthcW5XQWFpLFotcEgscWYrUUlVImtWanE0WXJqYHUsLVgtIVRgTFUsY2NwRl06Uz0xbzlscGwoUCYmN1JrV0hFPHJgPiRlOUJoJ2kvQUE6WjZRampsSF09NkdZZyo4aFJwRDZBUC86RGFIcWQzSEkvanA2ST81P0JqQ1NrQFtFJ0s5MS5QbVw6UHE9TlJTIldAc1Y5QGhgREhJY0htZ2xsajlKbSFPSUlzRyE5dG4mTUdbPmkkLWouYUohYiJEYnE4bCZDP1cldG4+Sy8hUWZvbnFUUyxXSThnPjVwfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTI0IDAwMDAwIG4gCjAwMDAwMDA1OTIgMDAwMDAgbiAKMDAwMDAwMDg4OCAwMDAwMCBuIAowMDAwMDAwOTQ3IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDY0NTU4OWI2MDA3MjAyZWJlYmY2N2Q1ZTA1ZTMwYWRmPjw2NDU1ODliNjAwNzIwMmViZWJmNjdkNWUwNWUzMGFkZj5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKNDk5OQolJUVPRgo=" download>Download CV</a>
+        <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=011muhammadabdullah@gmail.com&amp;su=Junior%20AI%20Engineer%20%E2%80%94%20Muhammad%20Abdullah" target="_blank" rel="noopener">Email me</a>
+        <a class="btn" href="https://github.com/Muhammad-Abdulah" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+
+    <aside class="profile" aria-label="Profile summary">
+      <h2>At a glance</h2>
+      <dl>
+        <div class="row">
+          <dt>Focus</dt>
+          <dd>Applied ML · LLM agents · RAG · Automation</dd>
+        </div>
+        <div class="row">
+          <dt>Core stack</dt>
+          <dd>Python · FastAPI · PostgreSQL · n8n</dd>
+        </div>
+        <div class="row">
+          <dt>Based in</dt>
+          <dd>Sargodha, Pakistan (UTC+5)</dd>
+        </div>
+        <div class="row">
+          <dt>Overlap</dt>
+          <dd>European afternoons and US mornings</dd>
+        </div>
+        <div class="row">
+          <dt>Education</dt>
+          <dd>BS Computer Science, 2023–2027</dd>
+        </div>
+        <div class="row">
+          <dt>Status</dt>
+          <dd>Final-year student, graduating 2027 — open to remote junior roles</dd>
+        </div>
+        <div class="row">
+          <dt>Contact</dt>
+          <dd><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=011muhammadabdullah@gmail.com&amp;su=Junior%20AI%20Engineer%20%E2%80%94%20Muhammad%20Abdullah" target="_blank" rel="noopener">011muhammadabdullah@gmail.com</a></dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+
+  <!-- ================= WORK ================= -->
+  <section id="work">
+    <div class="sec-head"><span class="no">01</span><h2>Selected work</h2></div>
+    <p class="sec-sub">Three projects I have worked on: a completed ML pipeline over 50,000 scraped
+      articles, my final-year system now in progress, and an agent workflow where I found — and fixed —
+      a real failure mode in my own first version.</p>
+
+    <!-- Article classification -->
+    <article class="project">
+      <div class="proj-top">
+        <div>
+          <span class="proj-index">Project 01 — Machine learning · NLP classification</span>
+          <h3>Article Classification — 50,000 Articles, 9 Classes</h3>
+          <div class="stack">
+            <span>Python</span><span>Web scraping</span><span>Qwen 0.6B</span><span>Embeddings</span>
+            <span>K-Means</span><span>DistilBERT fine-tuning</span><span>Google Colab</span>
+          </div>
+        </div>
+        <span class="status">Completed</span>
+      </div>
+      <div class="proj-grid">
+        <div>
+          <p><strong>Problem.</strong> We had to build a classifier for articles — but there were no
+            labels to train on. So first the data itself had to tell us what the classes were, and
+            only then could a model learn to predict them.</p>
+          <ul>
+            <li><strong>Scraped 50,000 articles</strong> with complete data — headline, full content
+              and metadata — then cleaned and preprocessed the raw text and ran EDA to understand
+              what we actually had.</li>
+            <li>Full articles were too long to use directly, so each one was passed through a
+              <strong>Qwen 0.6B model</strong> that used the title and content to produce a short
+              summary. My laptop could not handle that workload, so this ran on
+              <strong>Google Colab</strong>.</li>
+            <li>Turned the summaries into features with <strong>embeddings</strong> — chosen over
+              TF-IDF so articles about the same topic land near each other even when they use
+              different words.</li>
+            <li><strong>K-Means clustering</strong> grouped the embeddings into
+              <strong>9 clusters</strong> — inspected and named, those clusters became our 9 classes:
+              AI &amp; Technology, Business &amp; Markets, Deals &amp; Shopping, Entertainment &amp;
+              Culture, Health &amp; Wellness, Politics &amp; Elections, Science &amp; Space, Sports,
+              and World &amp; Crime News.</li>
+            <li>Finally, <strong>fine-tuned distilbert-base-uncased</strong> on the headline / summary:
+              give it a new article's headline or short summary, and it predicts which of the
+              9 classes it belongs to.</li>
+            <li>Data was split <strong>stratified into train / validation / test</strong> sets, and the
+              final model was <strong>evaluated on the held-out test set</strong> it never trained on,
+              with <strong>per-category precision and recall</strong> and a
+              <strong>confusion matrix</strong> to see which similar topics it tends to mix up.</li>
+          </ul>
+          <p class="decision"><b>Key decisions:</b> with no labels, cluster first to discover the
+            classes, then train a supervised classifier for fast prediction on new articles. And
+            summarise before embedding — a short, focused summary carries the topic better than
+            thousands of words of full text, and a small 0.6B model made 50,000 summaries
+            practical on Colab.</p>
+        </div>
+        <div>
+          <div class="diagram" role="img" aria-label="Pipeline diagram: 50,000 scraped articles are cleaned, summarised with Qwen 0.6B on Colab, embedded, clustered with K-Means into 9 named classes, split stratified into train, validation and test sets, then a fine-tuned DistilBERT classifier predicts the class of a new headline or summary, evaluated on the held-out test set with per-category precision, recall and a confusion matrix.">50,000 articles scraped
+<span class="dim">headline · full content · metadata</span>
+      │
+      ▼
+Cleaning · preprocessing · EDA
+      │
+      ▼
+<span class="hl">Qwen 0.6B summarisation</span>
+<span class="dim">title + content → short summary</span>
+<span class="dim">run on Google Colab</span>
+      │
+      ▼
+<span class="hl">Embeddings</span> (feature engineering)
+      │
+      ▼
+<span class="hl">K-Means clustering → 9 clusters</span>
+<span class="dim">clusters become the 9 classes</span>
+      │
+      ▼
+Stratified split
+<span class="dim">train · validation · test</span>
+      │
+      ▼
+<span class="hl">DistilBERT fine-tuned</span>
+<span class="dim">distilbert-base-uncased</span>
+<span class="dim">on headline / summary</span>
+      │
+      ▼
+<span class="hl">New headline → predicted class</span>
+<span class="dim">evaluated on held-out test set</span>
+<span class="dim">per-category precision / recall</span>
+<span class="dim">+ confusion matrix</span></div>
+          <p class="figcap">Unsupervised discovery first, supervised prediction second — evaluated on a held-out test set, not on data the model trained on.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- FYP -->
+    <article class="project">
+      <div class="proj-top">
+        <div>
+          <span class="proj-index">Project 02 — Product build · RAG assistant</span>
+          <h3>AI-Powered Overdue Payment Collection Assistant</h3>
+          <div class="stack">
+            <span>Flutter</span><span>FastAPI</span><span>PostgreSQL</span><span>RAG</span><span>LLM agents</span>
+          </div>
+        </div>
+        <span class="status building">Final-year project · in progress</span>
+      </div>
+      <div class="proj-grid">
+        <div>
+          <p><strong>Problem.</strong> Small businesses that sell on credit chase overdue payments from
+            memory and chat threads. Records are scattered, follow-ups are late, and nobody can answer
+            “who owes us what, since when?” quickly.</p>
+          <ul>
+            <li>Cross-platform Flutter app over a FastAPI + PostgreSQL backend: customers, invoices,
+              partial payments, expenses.</li>
+            <li><strong>Database-grounded RAG</strong> — the assistant answers plain-language questions
+              only from the business's own records, never from the model's imagination.</li>
+            <li>Agent loop: <em>detect overdue → retrieve → analyse → draft</em> a follow-up, ranked by
+              payment behaviour.</li>
+            <li><strong>The owner approves every reminder</strong> before it is sent, with a full audit
+              trail of what was suggested and why.</li>
+          </ul>
+          <p class="decision"><b>Key decision:</b> the model drafts, the database decides the facts, the
+            human sends. In money matters, a confident wrong number is worse than no answer.</p>
+        </div>
+        <div>
+          <div class="diagram" role="img" aria-label="System diagram: Flutter app talks to FastAPI and PostgreSQL; a grounded retrieval layer and agent loop draft reminders that the owner approves.">Flutter app (owner)
+      │
+      ▼
+FastAPI ──► PostgreSQL
+              │  customers · invoices
+              │  payments · expenses
+              ▼
+   <span class="hl">Grounded retrieval (RAG)</span>
+   answers only from records
+              │
+              ▼
+   Agent: detect → retrieve
+          → analyse → draft
+              │
+              ▼
+   <span class="hl">Owner approves → send</span>
+   <span class="dim">+ audit trail</span></div>
+          <p class="figcap">Capstone-I defence passed, December 2026. Build continuing into the final semester.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- WhatsApp agent -->
+    <article class="project">
+      <div class="proj-top">
+        <div>
+          <span class="proj-index">Project 03 — Automation · Conversational agent</span>
+          <h3>WhatsApp Lead Qualification Agent</h3>
+          <div class="stack">
+            <span>n8n</span><span>Gemini API</span><span>Twilio</span><span>PostgreSQL / Google Sheets</span>
+          </div>
+        </div>
+        <span class="status building">In progress</span>
+      </div>
+      <div class="proj-grid">
+        <div>
+          <p><strong>Problem.</strong> Real-estate agents get WhatsApp enquiries at all hours. Most are
+            unqualified; the good ones get buried. The agent holds the first conversation, extracts
+            structured details, and only escalates leads worth the owner's time.</p>
+          <ul>
+            <li>Multi-message qualification conversation with an LLM, extracting budget, timeline and
+              intent as <strong>structured JSON</strong>.</li>
+            <li><strong>Deterministic 0–100 scoring</strong> in code (HOT / WARM / COLD) — the model
+              never invents the score.</li>
+            <li>Hot leads alert the owner with full details; human handoff and follow-up drafts built in.</li>
+          </ul>
+          <p class="decision"><b>The failure I fixed:</b> my first version used one huge system prompt
+            to talk, decide <em>and</em> score. It gave up early — scoring keen-sounding customers 85+
+            and escalating them with key questions still unanswered. The fix was to separate the jobs:
+            <b>the score decides priority, a required-fields checklist decides readiness.</b> A lead is only escalated when the score is high <em>and</em> every required question has actually been answered.</p>
+        </div>
+        <div>
+          <div class="diagram" role="img" aria-label="Workflow diagram: WhatsApp message goes through the n8n agent, structured extraction, deterministic scoring and a required-fields gate before the owner is alerted.">WhatsApp enquiry
+      │
+      ▼
+n8n workflow ──► LLM conversation
+      │
+      ▼
+Structured JSON extraction
+<span class="dim">budget · timeline · intent</span>
+      │
+      ▼
+<span class="hl">Score in code (0–100)</span>
+      +
+<span class="hl">Required-fields gate</span>
+      │
+      ▼
+Owner alert (HOT leads)
+<span class="dim">human handoff anytime</span></div>
+          <p class="figcap">Built and run locally in Docker so far; deploying it for a real business is the next step.</p>
+        </div>
+      </div>
+
+    </article>
+  </section>
+
+  <!-- ================= APPROACH ================= -->
+  <section id="approach">
+    <div class="sec-head"><span class="no">02</span><h2>How I build</h2></div>
+    <p class="sec-sub">Anyone can wire an API key to a prompt. The part I care about is what happens
+      when the model is wrong — because it will be.</p>
+    <div class="principles">
+      <div class="principle">
+        <span class="n">/ 01</span>
+        <h3>The model reads, code decides</h3>
+        <p>LLMs extract and draft; deterministic code scores, prices and gates. Numbers that matter
+          never come from a model's guess.</p>
+      </div>
+      <div class="principle">
+        <span class="n">/ 02</span>
+        <h3>Validate on what it hasn't seen</h3>
+        <p>EDA before modelling, held-out test data, sanity-checking what the clusters actually
+          contain. If a result only holds on data the system trained on, it isn't a result.</p>
+      </div>
+      <div class="principle">
+        <span class="n">/ 03</span>
+        <h3>Human approval, audit trail</h3>
+        <p>Agents prepare, people send. Every automated action that reaches a customer is reviewable,
+          reversible and logged.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="sec-head"><span class="no">03</span><h2>Skills, honestly graded</h2></div>
+    <p class="sec-sub">Two lists: what I can already work with, and what I am actively deepening.
+      I would rather be hired for the first list and grow into the second than oversell both.</p>
+    <div class="skills">
+      <div class="skillbox">
+        <h3>Working with now</h3>
+        <p class="note">Used in the projects above or in mentored, reviewed work.</p>
+        <div class="skillgroup">
+          <h4>Machine &amp; deep learning</h4>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">K-Means / clustering</span>
+            <span class="chip">Pandas / NumPy</span><span class="chip">Data cleaning &amp; EDA</span>
+            <span class="chip">Feature engineering</span><span class="chip">Text classification</span>
+            <span class="chip">ANN · CNN · RNN · LSTM</span>
+            <span class="chip">Transformers (BERT, RoBERTa, DistilBERT)</span><span class="chip">Fine-tuning</span>
+            <span class="chip">Web scraping</span><span class="chip">Google Colab</span>
+          </div>
+        </div>
+        <div class="skillgroup">
+          <h4>LLM &amp; agents</h4>
+          <div class="chips">
+            <span class="chip">LLM APIs (Gemini)</span><span class="chip">Small LLMs (Qwen 0.6B)</span>
+            <span class="chip">Summarisation pipelines</span><span class="chip">Prompt engineering</span>
+            <span class="chip">Structured JSON output</span><span class="chip">Tool calling</span>
+            <span class="chip">Embeddings</span><span class="chip">Vector databases</span>
+            <span class="chip">RAG</span><span class="chip">Human-in-the-loop design</span>
+          </div>
+        </div>
+        <div class="skillgroup">
+          <h4>Backend &amp; automation</h4>
+          <div class="chips">
+            <span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span>
+            <span class="chip">REST APIs</span><span class="chip">n8n</span><span class="chip">Webhooks</span>
+            <span class="chip">Twilio</span><span class="chip">Git &amp; GitHub</span><span class="chip">Docker</span>
+          </div>
+        </div>
+      </div>
+      <div class="skillbox">
+        <h3>Currently deepening</h3>
+        <p class="note">In active study and practice — I can follow and contribute, with review.</p>
+        <div class="skillgroup">
+          <h4>Agentic frameworks</h4>
+          <div class="chips">
+            <span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">BeeAI</span>
+            <span class="chip">Multi-agent workflows</span>
+          </div>
+        </div>
+        <div class="skillgroup">
+          <h4>Production AI</h4>
+          <div class="chips">
+            <span class="chip">LLM evaluation</span><span class="chip">Deployment</span>
+            <span class="chip">Testing &amp; CI</span><span class="chip">Observability</span>
+          </div>
+        </div>
+        <div class="skillgroup">
+          <h4>Certification in progress</h4>
+          <div class="chips">
+            <span class="chip">IBM — Agentic AI with LangChain, LangGraph &amp; BeeAI (Coursera)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BACKGROUND ================= -->
+  <section id="background">
+    <div class="sec-head"><span class="no">04</span><h2>Background</h2></div>
+    <div class="timeline">
+      <div class="trow">
+        <div class="when">2026</div>
+        <div>
+          <h3>AI/ML Pre-Internship Trainee — Limeox</h3>
+          <p>Two-month mentor-led program covering ML, deep learning (ANN, CNN, RNN, LSTM) and
+            transformer architectures from the inside — gradients, optimisers, how models actually
+            learn. Fine-tuned BERT and RoBERTa on NLP tasks, building a working solution each day
+            with mentor code review. Preceded by Limeox's AI Foundation Program.</p>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="when">2023 — 2027</div>
+        <div>
+          <h3>BS Computer Science — University of Lahore</h3>
+          <p>Final year, graduating in 2027. Coursework across machine learning, artificial intelligence, data structures,
+            algorithms, database systems and operating systems. Final-year project: the overdue
+            payment collection assistant above.</p>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="when">Always</div>
+        <div>
+          <h3>Building in the open</h3>
+          <p>Code and project work on <a href="https://github.com/Muhammad-Abdulah" target="_blank" rel="noopener">GitHub</a>.
+            Happy to walk through any project live, explain the trade-offs, and show what broke first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="looking">
+      <h2>What I'm looking for</h2>
+      <p>A remote junior AI engineer or automation role — part-time alongside my final semester, or
+        full-time as I graduate — where I can contribute to real work, learn from experienced
+        engineers, and keep building my skills.</p>
+      <ul>
+        <li>Remote, based in Pakistan (UTC+5), with reliable overlap with European and US working hours</li>
+        <li>Final-year BS Computer Science student (2023–2027), graduating in 2027</li>
+        <li>Areas I have worked in most: applied ML, LLM/RAG features, n8n + Python automation</li>
+        <li>Happy to take on a practical task as part of the hiring process</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=011muhammadabdullah@gmail.com&amp;su=Junior%20AI%20Engineer%20%E2%80%94%20Muhammad%20Abdullah" target="_blank" rel="noopener">Email me</a>
+        <button class="btn" type="button" id="copyEmail">Copy email address</button>
+        <a class="btn" href="data:application/octet-stream;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoTXVoYW1tYWQgQWJkdWxsYWgpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjEyMjQxNTQ5MTQrMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjEyMjQxNTQ5MTQrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKE11aGFtbWFkIEFiZHVsbGFoIFwyMDQgQ1YpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKNyAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDQgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDM5NjEKPj4Kc3RyZWFtCkdiISNePkJlZGwmcTgwMVckZWRULEBqQyQxRz1ZQEcwIigzMSN1amVyJCVwQEg3W1BhPnRrJWZxYzEqLkdSWHU5LFdlMVIjT0MqMVxwWDBOUSFBQSFrTl5yNDhUWy5pWlYtV2lPIVpaJylnNmlcLDhzODRyOlMmXVQ1OFc5VlY+czFXU01SXFthU3NONGwhSzpWVU9wb207dU48XTFLSGNrVzBjXW8vQE42aCtVX0VhViM4M2pMSUMoVmhbTE0vZitHLGwlZGNYTC4pZ1BNbWtQPVA6JD1qTSpLcztockxvWmNLJWRhWWFbYjVYMmpBNT5fZk4sWVU2ajlwOTp0ZDxwRE5fbVBPND1Kam4sUExFYCQ2VjtDXy4pWixOVzEpOygxSGQ/SiswMWQ/OjZGbjRAMWBCWHVEX0MkM1VEKW8tXFFcaj88Ok1eL2gkUnJ0IjgxZk0lQ24oKCstMVYjZGQkKV5tRjdcPVZyUWAjMlYlI1NoLlpCYF1jRy45UV9kT1c7UHNKXzA3PV9rSlYnM1xIO0YiQzxuZVQrYyI0VTtWTDgtPmRSSHJIVUpxSGRtV0BmbkV0cDxUTWYvSXVSSDhsa3BTWFcyclNPKDxEaUxocll1Sjk8QlNHRDk0YzIpZSc2Pm9XO08lTyNpUSEqaSpuKmBYJWwwYSo2NT0zWEtgJkxOR05AcXBtLGdjZFQnYW80JXQvXDQyZDklaCIoZXNMNi8hcUFdZzZqRERka2xKT3JFLzptRj5EXjoqTFN1Pl8nLkJyYUFgT1ddSkpZLCRTTC0oYTQ1QTlgRmJSajVrNTozK0NvQ2g8bzFERCxvP1VHalJ1TGBQYT5sK002c1YtLygkMD0wKDM2KldJTkBERTtCLlYnM0ZRaDloXydQZCk9XGYidDVJSHFcc3I5U3NmcjFfLT07IiRwJ3JLUSVzYU45PkcuZkxsVlBnRDglNDU6a19fWVFoZkE+TEY6bko+SGQ2J2lVOXE1PUxadHBtUiNnJG1mQ2VxUzw1Pj4iUzM/X1IpJjswTV5tUC1ZNmZaMmY8QnBvLjY1KjciMTZAN2hNbCZISSZIM1ZMMCg3L1MoKmBnRjg4QUxiTTdlK3FBRCFXbzUmRTtFLk08WTowJGEzISxTUyNXSVtnJFElIWMjWF0jZz1uSU4oIic+OVZXTGpMJ1U6XTlJPWl1Z21PaV9tXVpVUytNNm42OVU3QnBCQThbLyheXUpnUV1gUmotbV4wak9TTiYjNHNoRnAoMThpbV8uX3FXMENsLUJeZllfPF89cSJBbT48KDNPT0VfJDNYJHJpYXBFWEtlTSdnO25jNVhCLyg2UGpgdSFPY2FxbV5qQiMxR0ZwY0JqVCFFJm49PDpFZmN1ZmpkS2R0KydBNTdBP1pIIlFTSlkkUjQjOCxhcS5OZ0opO3RhbU0hTTo7MjYsJTdZQ1xORSdhITslbGJJTFpbdCo0cXJ0OUpbSSUjLmg0XEdpXS8uKnBuIWBZLSNqbEZFcyEwZHQ4OklwIW1nLF9IUEFYWiFVbUw0IUo5Q0svNUtpK10jMCgsWkp0JWVeMyJENDdeczlSUzElPl0kTEZCMGY8PXU6TUInM0MhQzZzaiFvVjIxKFlBWm81a2lwYl9UKzdoLDBsXjhoI0deRjQndERhQj01WSJYTCcpMEZbK2IuQDlJVT9JNUBPJC09JEVfaFBcZGhTYzA4VTwibTVgRGcsMz5JSCNiJkdNVHVITidEO2kzYkRVVSRjQlY6S1FHJjFSbDFaZDdnJStqIyNFTGxNWDRrWHRib0YjIWNpVVtuQkVANldgZUdWJmgrPTJrIklqTnQkL28yQS0nNShSRTtcLicmLjk4aiVpSnExTjxMNU1KODVvUDdJRHNKaFM5I1tuPklHaEQrOjxIJ25GNGZedDp1cihJRWFvMCMkS0VEQC1YZz5rQ1h1WDxea2cyQEVaZjpkYm9Vcj1OTjNSUUU4KE0tLlNQKVpSRU9UMVo6KlgnMCFaXUloU28zOVtqUDtiSkVwNjZJPU1FXSFtSWhtI1lhRDh0NDZfbTdFXTw9MUs7SzxbTUUtanEqKDF0WHNDJSYvPk5TMVFYIydacXQ3XjR1anMicGdsKktVaWRGTGdVZ3E4Qm9hJVNKTjBhO15UaUI0cCNBV1dAaWlHblYtTCItJklaPiInQGdXcV9ESjU+PCY9KiZgbEcyWEEtJ0lPJnJSIydEUG9LblRaMVAuWyZGRiVsQihSRitJPCM9dHBQSFQoaT1bQ24uR2ctaUtkZi4tLigjJVF1YVtRLzAyPF9COWFtVF1AST1gMCNNVzQzO3E5XS5BTDlXWENcczlIaE9zO2liKW8jSlRtTGBCRyFZSjNCZDhSIiZYOURoZC4/Om9ER2gzRCg3Nj1QSW91TFNVMUdtWF5sViNGLm1uJ1A8alVhWipAS1g5OSZhWC5AWTUrM0RrNE8+RCxzTDNMJyFnIUpDRiRvS18+YjJXbEIhJU5NTW5ITTReJjVjUC43RD0nI2ZKb2cjJT1xKnA8UCU9MCJaIyp1MF5RZV9FNyY9OGEmSi9aQVFKImI1XyljLlEpMFYiTT83M1pqb0xpZi1DNkloUEtkKS9dL2phSjxPY3FSbFQ4TUUyaF5MKm04Zz9uTWleLT4mXTZwWDkzWjBKSyFVZS01czltQTo+R0U4aWNOQUNHPEx0Ty0+QGNsUzAkTkBPaC8rQ04xVWNfSzk8YHIwXDYvSU9hOEFxV0RYIUI+OylgcWNaT0VXLVtxQlVETVJCODxiOyhoKCNyKDdFdDRwXiVebWgqJktsWSIiMldXIkR1SjMnWig1QWg3LmFFQ0FbTmZTRitoVVxCLEVbQmFIbDA9ZGg4QS0hREsibyM3TUcmbm9rY0pvJG5AMGhoJlUtLk4qMyxAJ1ZIRV1TV21PPmk/KTdgWHFpYjVrcClkXV9XZGZJM2ZscVUualFdYUcyX2kkOzo2cisoZzJzLyhYalBBMVByWjwvZ2BRIiJOMzM2am9xbi5xRHMxOmhjPHFEVmVzWlUuRDZkKS49IkpjI2lVXTo6cGcxcj8vb1IvRWclNV9vLz0sZlJDMzEnJE4nJkIsRyheXks3ST5PYUk4RltkblhSWU0qZT8mLzQrL15ZUnRoZkp1Yk1XTk9hLUJwZy5pL0lqWSEwSTJJPENEXF5FLGA2RidxWyUnVTYnPzxYUjpaWzFvOUdFKjhBR0NiZWhMY0BUbWpdMGZaP0pbcy8+cy9pVEY+Uy9qKUoxVkdAQjRsbT5aW0whJiMnb0NeQ21SYiFQWkksJDEiWXEqNmM4SzBYXVhDTlUsMU1CIlI4RlVqSTVYTlYoOUVicU5yUCJjTlJnMUQjLnRPXG8uTE5NRjwySk1GKVxXN1tKXHUkPDMjTTNibkU6ZVMnX2k+dXBvZCImbnJJJCpqbWo3bUlwLk1ISlJqXWkxbiJoLlxrJkJjJltUODgvSFkocythazJXXV9Rc2Q9PFQ3ZWJCZC5vXCdzaTRaQzQkUlI/dCVkUTU+KUcrXl1LbyZUMHNDSD9cITlmRGRoQVw6OUVpJVFhXCE+SlFARzEhPnVobl9RKiY0OUYrIUZgNT1PP0RHNGVqXT4yb0JhL3I3RjwsOD1pQzI/WGY7L3NbRHBbMyJATSszV2MzNy44QVx1RjlnbEVOPzJbRD4iMT4/YGMmZjZZImE8NGhhVGNYRWNeZU8vUlxHLjJ0SGFOSEkhSFsyU00yS3FSMGJOLF1VSy9eLWpIN1dCMStZW1dbSkBDRWV1PCRaJm4pNzYhI289TSZBXl46Mi9jZk9cVjMnRypodFhmSkQpbkBAISZlVGFTVCJiQkNQQkVfOzAnTGRpV051SElqK20kdWA7Lz1iWkd0LnN0W1RxZzBpQF0lX0BzK3JHQEMqRzViSmQiRjI1QTQybTxOOFhIcWxTI0YqRVFnUjBHXig4J0I5ci05Lm9mZlIoYHBOUzxNZClvRS9kSDY7aCZOR04pREBZUyQjQ2VKQShXMUZOR1M9SkZxRFRxZ0R1RlJLa20kWTZLaiczTEd1dEY7YnE6W0shNmlfV0A7VylpT1JqRjJwTT9uYDFUQlVHTVpaQCk6TSFaYTJKajg+YFcsMTddY3E7JV02bGhvX1U4QWQ2ZCRbS2hHcCRRcUNhKWpNUT5hOixTJCJEVy9qY1pXWU1MWVxyVGtkJUMwInQ7Yi4zUiwsUWgsPFpSJW5JJSQnP100PjhNYydyUS1DbUtQWlNrMTJbNCZMQi49dCE9TTYtQW8iODc6ckdWak1FOkxLclJnX088KjIrXmddOjghYEZCRVxAXlU0XVxZUDUkRG9RKVIrK0BqWFQxRS0oSVNKKFYhX3EpRGVTNk4mN1VURTNtSVgzR3RcLm5QMWgkXStIRz9ON1lkcilrYWpMITY/MGFNc1JHPyYuQVtMSHEnTzw/KDYrcGk+Ui4kQVgwJDs3al5bajdFS3BoN3NDQzljIWE6IV0zNEZkPEVMVShXUyxfM0w/bmpSNnUtPSwmcnIwYD5LQClCSTNPRmRuQHJSLyx0ZzBPUHVYNStKVXBqa0dOSXBVdT0oRmZFJDtWcFh0KGhXSUIuVmUhQWgoKz9HOE9FalBiQjVRQExCPS4mZG5BZDxCJEBNQkA9UGcyUlhtOzhnWDdDckA8Pk5pNGNTazlvVVRSLDZtQiw7PCs0X1doQSE9THRYK1MlTEo0JFpOKWpSclFfZFVRYl9NdHRQSUN0JkZtNT8oPT4pPnUiblsqJUw9dGFcYEZ1bF90PGJwVWU5STE6JWQ1cCpwZjdaO2g/RDhZc2BoJkZWZk9wKWg/WUo3KkgsSEwhXnEyRDE6IythT1MjMlJlO2A7dTJRZVFvWEA5KVJCJy9mXGhcbSNLV2lVcmhDK3BbMHJsOk9MYFJCOnIiPk1rJDdrIUteWVRncWhzMjVGP15aMzg1aktjS1ciOmtQMio/NV0pY29gRCthcW5XQWFpLFotcEgscWYrUUlVImtWanE0WXJqYHUsLVgtIVRgTFUsY2NwRl06Uz0xbzlscGwoUCYmN1JrV0hFPHJgPiRlOUJoJ2kvQUE6WjZRampsSF09NkdZZyo4aFJwRDZBUC86RGFIcWQzSEkvanA2ST81P0JqQ1NrQFtFJ0s5MS5QbVw6UHE9TlJTIldAc1Y5QGhgREhJY0htZ2xsajlKbSFPSUlzRyE5dG4mTUdbPmkkLWouYUohYiJEYnE4bCZDP1cldG4+Sy8hUWZvbnFUUyxXSThnPjVwfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTI0IDAwMDAwIG4gCjAwMDAwMDA1OTIgMDAwMDAgbiAKMDAwMDAwMDg4OCAwMDAwMCBuIAowMDAwMDAwOTQ3IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDY0NTU4OWI2MDA3MjAyZWJlYmY2N2Q1ZTA1ZTMwYWRmPjw2NDU1ODliNjAwNzIwMmViZWJmNjdkNWUwNWUzMGFkZj5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKNDk5OQolJUVPRgo=" download>Download CV</a>
+        <a class="btn" href="https://github.com/Muhammad-Abdulah" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Muhammad Abdullah · Sargodha, Pakistan</span>
+    <span>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=011muhammadabdullah@gmail.com&amp;su=Junior%20AI%20Engineer%20%E2%80%94%20Muhammad%20Abdullah" target="_blank" rel="noopener">011muhammadabdullah@gmail.com</a> ·
+      <a href="https://github.com/Muhammad-Abdulah" target="_blank" rel="noopener">github.com/Muhammad-Abdulah</a>
+    </span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* ---- Copy email ---- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+  document.getElementById('copyEmail').addEventListener('click', function(){
+    var email = '011muhammadabdullah@gmail.com';
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(
+        function(){ showToast('Email copied: ' + email); },
+        function(){ showToast(email); }
+      );
+    } else {
+      showToast(email);
+    }
+  });
+})();
+</script>
+</body>
+</html>
